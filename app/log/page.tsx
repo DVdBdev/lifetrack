@@ -74,7 +74,7 @@ function InputRow({
 
 export default function LogEntryPage() {
   return (
-    <AppShell className="flex flex-col gap-6 pt-2">
+    <AppShell className="flex flex-col gap-6">
       <PageHeader
         title="Log activity"
         subtitle="Select a category, fill in the details, and save."

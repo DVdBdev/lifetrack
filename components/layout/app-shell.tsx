@@ -14,10 +14,12 @@ export function AppShell({ className, bleed = false, children, ...props }: AppSh
   return (
     <div
       className={cn(
-        'mx-auto w-full max-w-2xl',
+        'mx-auto w-full max-w-6xl',
+        /* top padding — consistent page start */
+        'pt-6 md:pt-8',
         /* bottom padding clears the fixed mobile BottomNav */
-        'pb-24 md:pb-10',
-        !bleed && 'px-4 md:px-6',
+        'pb-28 md:pb-12',
+        !bleed && 'px-4 md:px-8 lg:px-12',
         className,
       )}
       {...props}

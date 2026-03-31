@@ -27,7 +27,7 @@ function FilterChip({ label, active }: { label: string; active: boolean }) {
 
 export default function HistoryPage() {
   return (
-    <AppShell className="flex flex-col gap-6 pt-2">
+    <AppShell className="flex flex-col gap-6">
       <PageHeader
         title="History"
         subtitle="All your logged activity in one place."

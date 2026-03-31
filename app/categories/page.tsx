@@ -52,7 +52,7 @@ export default async function CategoriesPage() {
   const categories = data as CategoryRow[] | null;
 
   return (
-    <AppShell className="flex flex-col gap-6 pt-2">
+    <AppShell className="flex flex-col gap-6">
       <PageHeader title="Categories" subtitle="All available logging categories." />
 
       {error && (
@@ -72,7 +72,7 @@ export default async function CategoriesPage() {
 
       {categories && categories.length > 0 && (
         <SectionBlock title={`${categories.length} categories`}>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {categories.map((cat) => (
               <CategoryCard key={cat.id} cat={cat} />
             ))}

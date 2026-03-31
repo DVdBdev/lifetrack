@@ -15,7 +15,7 @@ const navLinks = [
 export function Navbar() {
   return (
     <header className="sticky top-0 z-40 hidden border-b border-[#1c1c1c] bg-[#0d0d0d]/90 backdrop-blur-md md:block">
-      <div className="mx-auto flex h-14 max-w-2xl items-center justify-between px-6">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6 md:px-8 lg:px-12">
         {/* Brand */}
         <Link href="/" className="flex items-center gap-2 text-sm font-bold text-white">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600">

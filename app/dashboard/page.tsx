@@ -77,7 +77,7 @@ export default function DashboardPage() {
   });
 
   return (
-    <AppShell className="flex flex-col gap-7 pt-2">
+    <AppShell className="flex flex-col gap-7">
       {/* Header */}
       <PageHeader
         title={`${getGreeting()} 👋`}
@@ -95,82 +95,91 @@ export default function DashboardPage() {
         }
       />
 
-      {/* Today at a glance */}
-      <SectionBlock title="Today at a glance">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {TODAY_STATS.map(({ icon, iconColor, iconBg, label, value, empty }) => (
-            <StatCard
-              key={label}
-              icon={icon}
-              iconColor={iconColor}
-              iconBg={iconBg}
-              label={label}
-              value={value}
-              empty={empty}
-            />
-          ))}
-        </div>
-      </SectionBlock>
+      {/* Two-column layout on desktop */}
+      <div className="grid gap-7 lg:grid-cols-3">
+        {/* Main content — left 2/3 */}
+        <div className="flex flex-col gap-7 lg:col-span-2">
+          {/* Quick log */}
+          <SectionBlock title="Quick log">
+            <div className="grid grid-cols-4 gap-2 lg:grid-cols-8">
+              {DASHBOARD_QUICK_ACTIONS.map((type) => {
+                const meta = CATEGORY_META[type];
+                return (
+                  <QuickActionButton
+                    key={type}
+                    icon={meta.icon}
+                    label={meta.label}
+                    iconColor={meta.color}
+                    iconBg={meta.bg}
+                    href={`/log?category=${type}`}
+                  />
+                );
+              })}
+            </div>
+          </SectionBlock>
 
-      {/* Quick log */}
-      <SectionBlock title="Quick log">
-        <div className="grid grid-cols-4 gap-2">
-          {DASHBOARD_QUICK_ACTIONS.map((type) => {
-            const meta = CATEGORY_META[type];
-            return (
-              <QuickActionButton
-                key={type}
-                icon={meta.icon}
-                label={meta.label}
-                iconColor={meta.color}
-                iconBg={meta.bg}
-                href={`/log?category=${type}`}
-              />
-            );
-          })}
-        </div>
-      </SectionBlock>
-
-      {/* Recent activity */}
-      <SectionBlock
-        title="Recent activity"
-        action={
-          <Link href="/history" className="text-xs text-indigo-400 hover:text-indigo-300">
-            See all →
-          </Link>
-        }
-      >
-        {MOCK_RECENT.length === 0 ? (
-          <EmptyState
-            icon={ScrollText}
-            title="No entries yet"
-            description="Start logging your day and your activity will appear here."
-            compact
+          {/* Recent activity */}
+          <SectionBlock
+            title="Recent activity"
             action={
-              <Button asChild variant="outline" size="sm">
-                <Link href="/log">Log first entry</Link>
-              </Button>
+              <Link href="/history" className="text-xs text-indigo-400 hover:text-indigo-300">
+                See all →
+              </Link>
             }
-          />
-        ) : (
-          <div className="flex flex-col gap-2">
-            {MOCK_RECENT.map((item) => {
-              const meta = CATEGORY_META[item.type];
-              return (
-                <ActivityPlaceholderCard
-                  key={`${item.type}-${item.time}`}
-                  icon={meta.icon}
-                  iconColor={meta.color}
-                  iconBg={meta.bg}
-                  title={item.title}
-                  subtitle={item.subtitle}
-                  time={item.time}
+          >
+            {MOCK_RECENT.length === 0 ? (
+              <EmptyState
+                icon={ScrollText}
+                title="No entries yet"
+                description="Start logging your day and your activity will appear here."
+                compact
+                action={
+                  <Button asChild variant="outline" size="sm">
+                    <Link href="/log">Log first entry</Link>
+                  </Button>
+                }
+              />
+            ) : (
+              <div className="flex flex-col gap-2">
+                {MOCK_RECENT.map((item) => {
+                  const meta = CATEGORY_META[item.type];
+                  return (
+                    <ActivityPlaceholderCard
+                      key={`${item.type}-${item.time}`}
+                      icon={meta.icon}
+                      iconColor={meta.color}
+                      iconBg={meta.bg}
+                      title={item.title}
+                      subtitle={item.subtitle}
+                      time={item.time}
+                    />
+                  );
+                })}
+              </div>
+            )}
+          </SectionBlock>
+        </div>
+
+        {/* Sidebar — right 1/3 */}
+        <div className="flex flex-col gap-7">
+          {/* Today at a glance */}
+          <SectionBlock title="Today at a glance">
+            <div className="grid grid-cols-2 gap-3">
+              {TODAY_STATS.map(({ icon, iconColor, iconBg, label, value, empty }) => (
+                <StatCard
+                  key={label}
+                  icon={icon}
+                  iconColor={iconColor}
+                  iconBg={iconBg}
+                  label={label}
+                  value={value}
+                  empty={empty}
                 />
-              );
-            })}
-          </div>
-        )}
-      </SectionBlock>
+              ))}
+            </div>
+          </SectionBlock>
+        </div>
+      </div>
     </AppShell>
   );
 }

@@ -19,9 +19,9 @@ const FEATURE_CATEGORIES: CategoryType[] = [
 
 export default function LandingPage() {
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex flex-col">
       {/* Hero */}
-      <section className="mx-auto flex w-full max-w-2xl flex-col items-center gap-8 px-4 py-20 text-center md:px-6">
+      <section className="mx-auto flex w-full max-w-3xl flex-col items-center gap-8 px-4 pt-16 pb-10 text-center md:px-8 md:pt-20">
         {/* Brand pill */}
         <div className="flex items-center gap-2 rounded-full border border-indigo-700/40 bg-indigo-900/20 px-4 py-1.5 text-sm text-indigo-300">
           <Activity className="h-4 w-4" />
@@ -54,11 +54,11 @@ export default function LandingPage() {
       </section>
 
       {/* Category showcase */}
-      <section className="mx-auto w-full max-w-2xl px-4 pb-24 md:px-6">
+      <section className="mx-auto w-full max-w-6xl px-4 pt-2 pb-28 md:px-8 md:pb-16 lg:px-12">
         <p className="text-muted mb-5 text-center text-xs font-semibold tracking-wider uppercase">
           Everything you track lives here
         </p>
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-3">
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-9">
           {FEATURE_CATEGORIES.map((type) => {
             const meta = CATEGORY_META[type];
             const Icon = meta.icon;
@@ -81,13 +81,12 @@ export default function LandingPage() {
               </div>
             );
           })}
-
-          {/* "and more" card */}
-          <div className="surface flex flex-col items-center justify-center gap-2 p-4 text-center">
-            <span className="text-muted text-lg font-bold">+</span>
-            <span className="text-muted text-xs leading-tight font-medium">and more</span>
-          </div>
         </div>
+
+        {/* "and more" as a centred footer line — not an orphaned grid cell */}
+        <p className="text-muted mt-3 text-center text-xs">
+          + workouts, jogging, restaurant visits and more
+        </p>
       </section>
     </div>
   );
