@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { Navbar } from '@/components/layout/navbar';
+import { BottomNav } from '@/components/layout/bottom-nav';
+import { FloatingQuickAddButton } from '@/components/layout/fab';
 import './globals.css';
 
 const geistSans = Geist({
@@ -26,12 +28,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="flex min-h-screen flex-col bg-neutral-950 text-neutral-50 antialiased">
+      <body className="flex min-h-dvh flex-col antialiased">
+        {/* Top nav — desktop only */}
         <Navbar />
+
+        {/* Page content */}
         <main className="flex-1">{children}</main>
-        <footer className="border-t border-neutral-800 py-4 text-center text-xs text-neutral-500">
-          LifeTrack &copy; {new Date().getFullYear()}
-        </footer>
+
+        {/* Mobile nav */}
+        <BottomNav />
+
+        {/* Mobile FAB — quick add; not shown on /log page itself */}
+        <FloatingQuickAddButton />
       </body>
     </html>
   );

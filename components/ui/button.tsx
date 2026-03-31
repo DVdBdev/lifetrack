@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/utils/cn';
 import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { type ButtonHTMLAttributes, forwardRef } from 'react';
@@ -10,9 +10,9 @@ const buttonVariants = cva(
       variant: {
         default: 'bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500',
         outline:
-          'border border-neutral-700 bg-transparent text-neutral-200 hover:bg-neutral-800 focus-visible:ring-neutral-500',
+          'border border-[#2a2a2a] bg-transparent text-neutral-200 hover:bg-neutral-800 focus-visible:ring-neutral-500',
         ghost:
-          'text-neutral-300 hover:bg-neutral-800 hover:text-white focus-visible:ring-neutral-500',
+          'text-neutral-300 hover:bg-neutral-800/70 hover:text-white focus-visible:ring-neutral-500',
         destructive: 'bg-red-600 text-white hover:bg-red-500 focus-visible:ring-red-500',
       },
       size: {

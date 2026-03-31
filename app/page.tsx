@@ -1,89 +1,92 @@
 import Link from 'next/link';
-import { Activity, Utensils, Dumbbell, Briefcase, Gamepad2, Heart } from 'lucide-react';
+import { Activity } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { cn } from '@/lib/utils/cn';
+import { CATEGORY_META } from '@/lib/config/categories';
+import type { CategoryType } from '@/db/types';
 
-const features = [
-  {
-    icon: Utensils,
-    title: 'Food & Nutrition',
-    description: 'Log every meal, snack, and restaurant visit with notes and timestamps.',
-  },
-  {
-    icon: Dumbbell,
-    title: 'Workouts & Activity',
-    description: 'Track gym sessions, runs, walks, jogging – every type of physical effort.',
-  },
-  {
-    icon: Briefcase,
-    title: 'Work & Shifts',
-    description: 'Record work sessions, BASF shifts, and your focused coding projects.',
-  },
-  {
-    icon: Gamepad2,
-    title: 'Gaming & Leisure',
-    description: 'Keep tabs on gaming sessions and how you spend your downtime.',
-  },
-  {
-    icon: Heart,
-    title: 'Relationships & Self-Care',
-    description: 'Log quality time with your girlfriend, intimacy, and self-care routines.',
-  },
-  {
-    icon: Activity,
-    title: 'Everything Else',
-    description: 'A flexible "Other" category so nothing falls through the cracks.',
-  },
+const FEATURE_CATEGORIES: CategoryType[] = [
+  'food',
+  'workout',
+  'work',
+  'gaming',
+  'relationship',
+  'coding',
+  'selfcare',
+  'shift',
+  'walking',
 ];
 
 export default function LandingPage() {
   return (
-    <div className="flex flex-col">
+    <div className="flex min-h-dvh flex-col">
       {/* Hero */}
-      <section className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-4 py-24 text-center sm:px-6">
-        <div className="flex items-center gap-2 rounded-full border border-indigo-700/50 bg-indigo-900/20 px-4 py-1.5 text-sm text-indigo-300">
+      <section className="mx-auto flex w-full max-w-2xl flex-col items-center gap-8 px-4 py-20 text-center md:px-6">
+        {/* Brand pill */}
+        <div className="flex items-center gap-2 rounded-full border border-indigo-700/40 bg-indigo-900/20 px-4 py-1.5 text-sm text-indigo-300">
           <Activity className="h-4 w-4" />
           Personal life logging, reimagined
         </div>
 
-        <h1 className="text-5xl font-bold tracking-tight text-white sm:text-6xl">
-          Track everything
-          <br />
-          <span className="bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
-            that matters
-          </span>
-        </h1>
+        {/* Headline */}
+        <div className="flex flex-col gap-3">
+          <h1 className="text-display">
+            Track everything{' '}
+            <span className="bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
+              that matters
+            </span>
+          </h1>
+          <p className="text-body text-muted mx-auto max-w-md">
+            LifeTrack is your all-in-one personal data logger. Eating, workouts, shifts, gaming,
+            self-care and more — beautifully organised.
+          </p>
+        </div>
 
-        <p className="max-w-2xl text-lg text-neutral-400">
-          LifeTrack is your all-in-one personal data logger. Eating, workouts, work shifts, gaming,
-          and more — all in one place, beautifully organised.
-        </p>
-
+        {/* CTAs */}
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Button asChild size="lg">
-            <Link href="/dashboard">Go to Dashboard</Link>
+            <Link href="/dashboard">Open dashboard</Link>
           </Button>
           <Button asChild variant="outline" size="lg">
-            <Link href="/log">Log an Entry</Link>
+            <Link href="/log">Log something</Link>
           </Button>
         </div>
       </section>
 
-      {/* Feature grid */}
-      <section className="mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map(({ icon: Icon, title, description }) => (
-            <Card key={title} className="transition-colors hover:border-neutral-700">
-              <CardHeader>
-                <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-900/40 text-indigo-400">
-                  <Icon className="h-5 w-5" />
+      {/* Category showcase */}
+      <section className="mx-auto w-full max-w-2xl px-4 pb-24 md:px-6">
+        <p className="text-muted mb-5 text-center text-xs font-semibold tracking-wider uppercase">
+          Everything you track lives here
+        </p>
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-3">
+          {FEATURE_CATEGORIES.map((type) => {
+            const meta = CATEGORY_META[type];
+            const Icon = meta.icon;
+            return (
+              <div
+                key={type}
+                className={cn(
+                  'surface flex flex-col items-center gap-2 p-4 text-center',
+                  'transition-colors hover:border-neutral-700',
+                )}
+              >
+                <div
+                  className={cn('flex h-10 w-10 items-center justify-center rounded-xl', meta.bg)}
+                >
+                  <Icon className={cn('h-5 w-5', meta.color)} />
                 </div>
-                <CardTitle>{title}</CardTitle>
-                <CardDescription>{description}</CardDescription>
-              </CardHeader>
-              <CardContent />
-            </Card>
-          ))}
+                <span className="text-muted-strong text-xs leading-tight font-medium">
+                  {meta.label}
+                </span>
+              </div>
+            );
+          })}
+
+          {/* "and more" card */}
+          <div className="surface flex flex-col items-center justify-center gap-2 p-4 text-center">
+            <span className="text-muted text-lg font-bold">+</span>
+            <span className="text-muted text-xs leading-tight font-medium">and more</span>
+          </div>
         </div>
       </section>
     </div>

@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/utils/cn';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { type HTMLAttributes } from 'react';
 
@@ -7,10 +7,11 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-indigo-900/50 text-indigo-300 ring-1 ring-indigo-700/50',
-        secondary: 'bg-neutral-800 text-neutral-300 ring-1 ring-neutral-700',
-        destructive: 'bg-red-900/50 text-red-300 ring-1 ring-red-700/50',
-        outline: 'border border-neutral-700 text-neutral-300',
+        default: 'bg-indigo-900/40 text-indigo-300 ring-1 ring-inset ring-indigo-700/40',
+        secondary: 'bg-neutral-800 text-neutral-300 ring-1 ring-inset ring-neutral-700/60',
+        destructive: 'bg-red-900/40 text-red-300 ring-1 ring-inset ring-red-700/40',
+        outline: 'border border-[#242424] text-neutral-300',
+        success: 'bg-green-900/40 text-green-300 ring-1 ring-inset ring-green-700/40',
       },
     },
     defaultVariants: {
